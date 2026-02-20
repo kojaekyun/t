@@ -1,0 +1,380 @@
+:root {
+    --system-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --sidebar-bg: rgba(238, 238, 240, 0.85);
+    /* macOS sidebar color */
+    --content-bg: #ffffff;
+    --window-border: rgba(0, 0, 0, 0.1);
+    --accent-blue: #007AFF;
+    /* macOS System Blue */
+    --accent-blue-hover: #0062cc;
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --item-hover: rgba(0, 0, 0, 0.05);
+    --item-active: rgba(0, 0, 0, 0.1);
+    --radius-window: 12px;
+    --radius-button: 8px;
+    --shadow-window: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--system-font);
+    background: url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=2940&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-primary);
+}
+
+.desktop-background {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Window Container */
+.mac-window {
+    width: 900px;
+    height: 600px;
+    background: var(--content-bg);
+    border-radius: var(--radius-window);
+    box-shadow: var(--shadow-window);
+    display: flex;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: scaleIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    backdrop-filter: contrast(120%) saturate(180%) blur(20px);
+    -webkit-backdrop-filter: contrast(120%) saturate(180%) blur(20px);
+    /* Safari support */
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-right: 1px solid var(--window-border);
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+    padding-left: 4px;
+    /* Align slightly */
+}
+
+.control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.control.red {
+    background: #FF5F56;
+    border: 0.5px solid #E0443E;
+}
+
+.control.yellow {
+    background: #FFBD2E;
+    border: 0.5px solid #DEA123;
+}
+
+.control.green {
+    background: #27C93F;
+    border: 0.5px solid #1AAB29;
+}
+
+/* Control hover states (x, -, + symbols) could be added here */
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.nav-group {
+    margin-bottom: 1.5rem;
+}
+
+.nav-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    padding-left: 10px;
+    letter-spacing: 0.02em;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.nav-item.active {
+    background: rgba(0, 0, 0, 0.1);
+    font-weight: 500;
+}
+
+.nav-item:hover:not(.active) {
+    background: var(--item-hover);
+}
+
+.sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.back-link:hover {
+    color: var(--text-primary);
+    background: var(--item-hover);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--content-bg);
+}
+
+.toolbar {
+    height: 52px;
+    border-bottom: 1px solid var(--window-border);
+    display: flex;
+    justify-content: center;
+    /* Center title */
+    align-items: center;
+    position: relative;
+    padding: 0 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.window-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.toolbar-actions {
+    position: absolute;
+    right: 1rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.icon-btn:hover {
+    color: var(--accent-blue);
+    background: var(--item-hover);
+}
+
+.content-body {
+    flex: 1;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.hero-section {
+    text-align: center;
+}
+
+.hero-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-section p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.numbers-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 100px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.empty-state {
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+.ball {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 -4px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    /* Subtle border */
+
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* macOS style colors for balls - slightly muted/softer */
+.ball:nth-child(6n+1) {
+    background: linear-gradient(135deg, #FF9F0A 0%, #FFB340 100%);
+    color: white;
+    border: none;
+}
+
+.ball:nth-child(6n+2) {
+    background: linear-gradient(135deg, #30D158 0%, #5CE87D 100%);
+    color: white;
+    border: none;
+}
+
+.ball:nth-child(6n+3) {
+    background: linear-gradient(135deg, #0A84FF 0%, #409CFF 100%);
+    color: white;
+    border: none;
+}
+
+.ball:nth-child(6n+4) {
+    background: linear-gradient(135deg, #BF5AF2 0%, #D27BF5 100%);
+    color: white;
+    border: none;
+}
+
+.ball:nth-child(6n+5) {
+    background: linear-gradient(135deg, #FF453A 0%, #FF6961 100%);
+    color: white;
+    border: none;
+}
+
+.ball:nth-child(6n+6) {
+    background: linear-gradient(135deg, #64D2FF 0%, #89DBFF 100%);
+    color: white;
+    border: none;
+}
+
+.action-area {
+    margin-top: 1rem;
+}
+
+.ios-button {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: var(--radius-button);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.ios-button:hover {
+    background: var(--accent-blue-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.ios-button:active {
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.ios-button:disabled {
+    background: #ccc;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+@keyframes popIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .mac-window {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        display: none;
+        /* Hide sidebar on mobile for simplicity, or make hamburger */
+    }
+}

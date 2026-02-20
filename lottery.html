@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky 64</title>
+    <link rel="stylesheet" href="lottery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="desktop-background">
+        <div class="mac-window">
+            <aside class="sidebar">
+                <div class="window-controls">
+                    <span class="control red"></span>
+                    <span class="control yellow"></span>
+                    <span class="control green"></span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-group">
+                        <div class="nav-header">APP</div>
+                        <div class="nav-item active">
+                            <i class="fas fa-dice-d20"></i>
+                            <span>Generator</span>
+                        </div>
+                        <div class="nav-item">
+                            <i class="fas fa-history"></i>
+                            <span>History</span>
+                        </div>
+                        <div class="nav-item">
+                            <i class="fas fa-star"></i>
+                            <span>Favorites</span>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="index.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Back to Memo
+                    </a>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="toolbar">
+                    <h1 class="window-title">Lucky 64</h1>
+                    <div class="toolbar-actions">
+                        <button class="icon-btn"><i class="fas fa-share-square"></i></button>
+                    </div>
+                </header>
+
+                <div class="content-body">
+                    <div class="hero-section">
+                        <h2>Generate Your Luck</h2>
+                        <p>Pick 6 unique numbers from 1 to 64.</p>
+                    </div>
+
+                    <div class="numbers-display" id="numbers-container">
+                        <div class="empty-state">
+                            <i class="fas fa-magic"></i>
+                            <span>Ready to generate</span>
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                        <button id="generate-btn" class="ios-button">
+                            <span>Generate Numbers</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="lottery.js"></script>
+</body>
+
+</html>

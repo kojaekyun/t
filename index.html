@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Memo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>My Memos</h1>
+            <button id="add-btn" class="add-btn"><i class="fas fa-plus"></i> New Memo</button>
+        </header>
+        
+        <main id="memo-container" class="memo-grid">
+            <!-- Memos will be inserted here -->
+            <div class="empty-state" id="empty-state">
+                <i class="far fa-sticky-note"></i>
+                <p>작성된 메모가 없습니다.<br>새로운 메모를 추가해보세요!</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for adding/editing memos -->
+    <div id="memo-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">New Memo</h2>
+                <button id="close-modal" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <textarea id="memo-text" placeholder="메모 내용을 입력하세요..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="save-memo" class="save-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
